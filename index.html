@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposta Comercial — Fama Odonto</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --primary: #0a5f7a;
+    --primary-light: #1a8cb0;
+    --accent: #00c2a8;
+    --gold: #d4a017;
+    --bg: #f7fafb;
+    --card: #ffffff;
+    --text: #1a2730;
+    --text-soft: #5a6c75;
+    --border: #e3ecef;
+    --success: #28a745;
+    --danger: #d9534f;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hero {
+    background: linear-gradient(135deg, #0a5f7a 0%, #00c2a8 100%);
+    color: white; padding: 80px 20px 60px;
+    text-align: center; position: relative; overflow: hidden;
+  }
+  .hero::before, .hero::after {
+    content: ''; position: absolute; border-radius: 50%; background: rgba(255,255,255,0.08);
+  }
+  .hero::before { top: -50%; right: -10%; width: 450px; height: 450px; }
+  .hero::after { bottom: -30%; left: -5%; width: 350px; height: 350px; }
+  .hero-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+  .hero .tag {
+    display: inline-block; background: rgba(255,255,255,0.18);
+    padding: 6px 18px; border-radius: 20px;
+    font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 20px; backdrop-filter: blur(10px); font-weight: 600;
+  }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 800; margin-bottom: 14px; letter-spacing: -0.5px; }
+  .hero .subtitle { font-size: 1.15rem; opacity: 0.95; margin-bottom: 10px; font-weight: 500; }
+  .hero .meta { font-size: 0.92rem; opacity: 0.8; margin-top: 12px; }
+
+  .container { max-width: 1000px; margin: -40px auto 60px; padding: 0 20px; position: relative; z-index: 2; }
+
+  .section {
+    background: var(--card); border-radius: 16px;
+    padding: 36px 40px; margin-bottom: 24px;
+    box-shadow: 0 4px 24px rgba(10, 95, 122, 0.06);
+    border: 1px solid var(--border);
+  }
+  .section-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 24px; padding-bottom: 18px; border-bottom: 2px solid var(--border);
+  }
+  .section-number {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1.1rem; flex-shrink: 0;
+  }
+  .section h2 { font-size: 1.5rem; color: var(--primary); font-weight: 700; }
+  .section h3 { font-size: 1.1rem; color: var(--text); margin: 22px 0 10px; font-weight: 700; }
+  p { color: var(--text-soft); margin-bottom: 12px; }
+  p strong, li strong { color: var(--text); }
+
+  ul.feature-list { list-style: none; padding: 0; margin: 12px 0; }
+  ul.feature-list li {
+    padding: 10px 14px 10px 38px;
+    position: relative;
+    color: var(--text);
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    background: var(--bg);
+    border-radius: 8px;
+  }
+  ul.feature-list li::before {
+    content: '✓';
+    position: absolute; left: 12px; top: 10px;
+    width: 20px; height: 20px;
+    background: var(--accent); color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 700;
+  }
+
+  ul.exclusion-list { list-style: none; padding: 0; margin: 12px 0; }
+  ul.exclusion-list li {
+    padding: 10px 14px 10px 38px;
+    position: relative;
+    color: var(--text-soft);
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    background: #fef5f5;
+    border-radius: 8px;
+    border-left: 3px solid var(--danger);
+  }
+  ul.exclusion-list li::before {
+    content: '✕';
+    position: absolute; left: 12px; top: 10px;
+    width: 20px; height: 20px;
+    background: var(--danger); color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 700;
+  }
+
+  .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); }
+  table { width: 100%; border-collapse: collapse; background: white; min-width: 500px; }
+  th {
+    background: var(--primary); color: white;
+    padding: 12px 14px; text-align: left;
+    font-weight: 600; font-size: 0.88rem;
+  }
+  th.num, td.num { text-align: right; }
+  th.center, td.center { text-align: center; }
+  td {
+    padding: 11px 14px; border-top: 1px solid var(--border);
+    font-size: 0.92rem; color: var(--text);
+  }
+  tr:nth-child(even) td { background: #fafcfd; }
+  tr.highlight td { background: linear-gradient(135deg, #fff8e6, #fef3d8); font-weight: 700; color: var(--text); }
+  tr.total td { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; font-weight: 700; font-size: 1rem; border-top: none; }
+
+  .scope-card {
+    background: linear-gradient(135deg, #f0f9fb 0%, #ffffff 100%);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 14px;
+    border-left: 5px solid var(--accent);
+  }
+  .scope-card-title {
+    font-size: 1.1rem; font-weight: 700; color: var(--primary);
+    margin-bottom: 12px; display: flex; align-items: center; gap: 10px;
+  }
+  .scope-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    color: white; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; font-weight: 700;
+  }
+
+  /* Big price box */
+  .price-banner {
+    background: linear-gradient(135deg, #0a5f7a 0%, #00c2a8 100%);
+    color: white;
+    padding: 36px;
+    border-radius: 14px;
+    margin: 24px 0;
+    text-align: center;
+  }
+  .price-banner .label { opacity: 0.9; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; font-weight: 600; }
+  .price-banner .price {
+    font-size: 3.5rem; font-weight: 800; margin: 4px 0;
+    letter-spacing: -1px;
+  }
+  .price-banner .price span { font-size: 1.5rem; opacity: 0.9; vertical-align: super; }
+  .price-banner .sub { opacity: 0.9; font-size: 0.95rem; margin-top: 6px; }
+  .price-banner .breakdown {
+    margin-top: 22px; padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    display: flex; justify-content: center; gap: 30px; flex-wrap: wrap;
+  }
+  .breakdown-item { text-align: center; }
+  .breakdown-item .v { font-size: 1.3rem; font-weight: 700; }
+  .breakdown-item .l { font-size: 0.8rem; opacity: 0.85; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .scenario-card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    border: 2px solid var(--border);
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .scenario-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); }
+  .scenario-card.recommended {
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px rgba(0, 194, 168, 0.15);
+    position: relative;
+  }
+  .scenario-card.recommended::before {
+    content: 'RECOMENDADO';
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--accent); color: white;
+    padding: 4px 14px; border-radius: 12px;
+    font-size: 0.72rem; letter-spacing: 1px; font-weight: 700;
+  }
+  .scenario-card .name { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-soft); font-weight: 600; margin-bottom: 8px; }
+  .scenario-card .total { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 4px 0; }
+  .scenario-card .total .small { font-size: 1rem; opacity: 0.7; }
+  .scenario-card .breakdown {
+    background: var(--bg); border-radius: 8px;
+    padding: 10px; margin: 14px 0;
+    font-size: 0.85rem; color: var(--text-soft);
+  }
+  .scenario-card .breakdown div { margin: 3px 0; }
+  .scenario-card .result {
+    font-size: 0.85rem; color: var(--primary); font-weight: 600;
+    margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+  }
+  .scenario-card .result strong { color: var(--accent); font-size: 1rem; }
+
+  /* Timeline */
+  .timeline-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px; margin: 16px 0;
+  }
+  .timeline-step {
+    background: var(--bg); border-radius: 10px;
+    padding: 18px; border-top: 4px solid var(--accent);
+  }
+  .timeline-step .week {
+    font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--accent); font-weight: 700; margin-bottom: 8px;
+  }
+  .timeline-step .title { font-size: 0.95rem; color: var(--text); font-weight: 600; line-height: 1.5; }
+
+  .signature-area {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 30px;
+    margin-top: 30px;
+    border: 2px dashed var(--border);
+    text-align: center;
+  }
+  .signature-line { margin: 30px auto 8px; max-width: 320px; border-bottom: 2px solid var(--text); height: 50px; }
+  .signature-name { font-weight: 600; color: var(--text); }
+  .signature-role { color: var(--text-soft); font-size: 0.9rem; margin-top: 4px; }
+  .signature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 20px; }
+
+  .cta-box {
+    background: linear-gradient(135deg, #fff8e6, #fef3d8);
+    border-left: 5px solid var(--gold);
+    padding: 22px 26px;
+    border-radius: 10px;
+    margin: 18px 0;
+  }
+  .cta-box .title { font-size: 1.05rem; font-weight: 700; color: #8b6914; margin-bottom: 6px; }
+
+  .footer { text-align: center; padding: 40px 20px; color: var(--text-soft); font-size: 0.9rem; }
+  .footer strong { color: var(--primary); }
+
+  @media (max-width: 640px) {
+    .section { padding: 24px 22px; }
+    .hero { padding: 60px 20px 50px; }
+    .price-banner { padding: 26px 20px; }
+    .price-banner .price { font-size: 2.6rem; }
+    .price-banner .breakdown { gap: 16px; }
+  }
+  @media print {
+    body { background: white; }
+    .hero, .price-banner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section, .scenario-card { box-shadow: none; page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-content">
+    <span class="tag">Proposta Comercial</span>
+    <h1>Gestão de Marketing Digital</h1>
+    <p class="subtitle">Fama Odonto Novo Mundo</p>
+    <p class="meta">Para: Silvana &nbsp;•&nbsp; 12/05/2026 &nbsp;•&nbsp; Validade: 30 dias</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 1. APRESENTAÇÃO -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <h2>Apresentação</h2>
+    </div>
+    <p>Esta proposta foi construída a partir do <strong>briefing estratégico</strong> realizado com você, complementado por <strong>análise técnica da landing page atual</strong>, <strong>mapeamento competitivo de Curitiba</strong> e <strong>projeção de captação por keywords</strong> no Google.</p>
+    <p>Não é uma proposta genérica — cada item do escopo abaixo responde a uma dor mapeada na Fama Odonto.</p>
+  </section>
+
+  <!-- 2. DIAGNÓSTICO -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <h2>Diagnóstico-resumo</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>O que descobrimos</th><th>Impacto na proposta</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Clínica não aparece em nenhuma busca no Google (implantes, próteses, lentes)</td><td>Necessário Google Ads bem estruturado</td></tr>
+          <tr><td>Landing page atual sem Pixel do Meta, sem Política de Privacidade, sem antes/depois</td><td>LPs dedicadas precisam ser criadas</td></tr>
+          <tr><td>Concorrentes têm 130-230 avaliações no Google (Fama tem poucas)</td><td>Trabalho de GMB e gestão de avaliações</td></tr>
+          <tr><td>Mercado de "lentes/facetas" em Curitiba é pouco explorado</td><td>Oportunidade estratégica de mídia</td></tr>
+          <tr><td>4 personas distintas no público da clínica</td><td>Campanhas segmentadas, não genéricas</td></tr>
+          <tr><td>Frustração com agência anterior por falta de relatórios</td><td>Cadência de comunicação clara nesta proposta</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 3. ESCOPO -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <h2>Escopo de entrega</h2>
+    </div>
+
+    <div class="scope-card">
+      <div class="scope-card-title"><div class="scope-icon">📱</div>Gestão de Redes Sociais (Instagram + Facebook)</div>
+      <ul class="feature-list">
+        <li>Posts para feed (Instagram + Facebook)</li>
+        <li>Stories (rotina da clínica, bastidores, depoimentos)</li>
+        <li>Reels (educativos, antes/depois, dúvidas comuns)</li>
+        <li>Resposta a comentários e DMs em até 24h em dias úteis</li>
+        <li>Calendário editorial mensal aprovado pelo cliente</li>
+        <li>Linha editorial alinhada às 4 personas da clínica</li>
+      </ul>
+    </div>
+
+    <div class="scope-card">
+      <div class="scope-card-title"><div class="scope-icon">🎬</div>Criação de Vídeos</div>
+      <ul class="feature-list">
+        <li>Vídeos em formato vertical (Reels / Shorts / TikTok)</li>
+        <li>Roteiros desenvolvidos pela agência</li>
+        <li>Direcionamento das gravações (cliente grava com celular, agência edita)</li>
+        <li>Edição profissional com legendas, trilha e identidade visual</li>
+        <li>Adaptação para Stories, Feed e anúncios</li>
+      </ul>
+    </div>
+
+    <div class="scope-card">
+      <div class="scope-card-title"><div class="scope-icon">📊</div>Tráfego pago — Meta Ads (Facebook + Instagram)</div>
+      <ul class="feature-list">
+        <li>Estruturação de campanhas por persona / procedimento</li>
+        <li>Instalação e configuração do Pixel + Eventos personalizados</li>
+        <li>Criação de Públicos Personalizados (visitantes, engajamento, leads)</li>
+        <li>Lookalike Audiences a partir de pacientes atuais</li>
+        <li>Otimização semanal de criativos e segmentações</li>
+        <li>Gestão de comentários nos anúncios</li>
+      </ul>
+    </div>
+
+    <div class="scope-card">
+      <div class="scope-card-title"><div class="scope-icon">🔍</div>Tráfego pago — Google Ads</div>
+      <ul class="feature-list">
+        <li>Campanhas de Search por procedimento (Implantes, Próteses, Lentes, HOF)</li>
+        <li>Campanha de Performance Max (após maturação dos dados)</li>
+        <li>Otimização do Google Meu Negócio (Fama Odonto + concorrência)</li>
+        <li>Pesquisa contínua de palavras-chave e palavras-chave negativas</li>
+        <li>Lances inteligentes e otimização de conversões</li>
+        <li>Configuração de conversões offline (futuramente, integrado ao WhatsApp/CRM)</li>
+      </ul>
+    </div>
+
+    <div class="scope-card">
+      <div class="scope-card-title"><div class="scope-icon">🌐</div>Landing Pages dedicadas</div>
+      <ul class="feature-list">
+        <li><strong>4 landing pages específicas por procedimento:</strong> /implantes-curitiba, /proteses-curitiba, /lentes-curitiba, /harmonizacao-curitiba</li>
+        <li>Copy persuasivo orientado à conversão</li>
+        <li>Pixel do Meta + GTM + Conversões do Google Ads</li>
+        <li>Política de Privacidade e LGPD em conformidade</li>
+        <li>Mobile-first com carregamento otimizado</li>
+        <li>Integração com WhatsApp Business</li>
+        <li>A/B testing a partir do 2º mês</li>
+      </ul>
+    </div>
+
+    <div class="scope-card">
+      <div class="scope-card-title"><div class="scope-icon">🎨</div>Design de Criativos</div>
+      <ul class="feature-list">
+        <li>Criativos estáticos para anúncios (Meta + Google)</li>
+        <li>Criativos em vídeo (cobertos no item de criação de vídeos)</li>
+        <li>Banners de feed, stories e display</li>
+        <li>Templates de antes/depois (com material fornecido pela clínica)</li>
+        <li>Variações para A/B testing</li>
+        <li>Identidade visual padronizada da Fama Odonto</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. INVESTIMENTO -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-number">4</div>
+      <h2>Investimento</h2>
+    </div>
+
+    <div class="price-banner">
+      <div class="label">Investimento Mensal Total — Mínimo</div>
+      <div class="price"><span>R$</span> 4.000<span>,00</span></div>
+      <div class="sub">Gestão completa + mídia mínima em Google e Meta</div>
+      <div class="breakdown">
+        <div class="breakdown-item"><div class="v">R$ 2.500</div><div class="l">Fee Gestão</div></div>
+        <div class="breakdown-item"><div class="v">R$ 1.000</div><div class="l">Google Ads</div></div>
+        <div class="breakdown-item"><div class="v">R$ 500</div><div class="l">Meta Ads</div></div>
+      </div>
+    </div>
+
+    <h3>O que está incluso no fee de R$ 2.500</h3>
+    <ul class="feature-list">
+      <li>Gestão de Redes Sociais (Instagram + Facebook)</li>
+      <li>Criação de vídeos</li>
+      <li>Tráfego pago — Meta Ads (Facebook + Instagram)</li>
+      <li>Tráfego pago — Google Ads</li>
+      <li>Criação de 4 Landing Pages dedicadas (setup) e manutenção</li>
+      <li>Design de criativos</li>
+      <li>Otimização contínua do Google Meu Negócio</li>
+    </ul>
+
+    <div class="cta-box">
+      <div class="title">💡 Sobre o investimento em mídia</div>
+      <p style="color: var(--text); margin: 0;">O valor de R$ 1.500 em mídia (R$ 1.000 Google + R$ 500 Meta) é o <strong>mínimo necessário</strong> para gerar dados úteis de otimização. Quanto maior o investimento em mídia, mais leads — veja os cenários a seguir.</p>
+    </div>
+  </section>
+
+  <!-- 5. CRONOGRAMA -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-number">5</div>
+      <h2>Cronograma de setup — primeiros 30 dias</h2>
+    </div>
+    <div class="timeline-grid">
+      <div class="timeline-step">
+        <div class="week">Semana 1</div>
+        <div class="title">Kickoff, acessos, auditoria completa, planejamento estratégico, calendário editorial</div>
+      </div>
+      <div class="timeline-step">
+        <div class="week">Semana 2</div>
+        <div class="title">Criação das 4 Landing Pages + Pixel/GTM + Política de Privacidade + otimização do GMN</div>
+      </div>
+      <div class="timeline-step">
+        <div class="week">Semana 3</div>
+        <div class="title">Criação dos criativos iniciais + estruturação das campanhas no Google e Meta + brief de vídeos</div>
+      </div>
+      <div class="timeline-step">
+        <div class="week">Semana 4</div>
+        <div class="title">Subida das campanhas, ajustes finos, gravação dos primeiros vídeos, monitoramento inicial</div>
+      </div>
+    </div>
+    <p style="margin-top: 14px;">A partir do <strong>2º mês:</strong> operação em ritmo pleno + otimizações + relatórios.</p>
+  </section>
+
+  <!-- 6. COMUNICAÇÃO E RELATÓRIOS -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-number">6</div>
+      <h2>Comunicação e relatórios</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Frequência</th><th>O que entregamos</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Diária</strong></td><td>Monitoramento das campanhas e ajustes pontuais</td></tr>
+          <tr><td><strong>Semanal</strong></td><td>Print/PDF com indicadores (CPC, CTR, conversões, leads, CPL)</td></tr>
+          <tr><td><strong>Quinzenal</strong></td><td>Reunião online de alinhamento (30 minutos)</td></tr>
+          <tr><td><strong>Mensal</strong></td><td>Relatório completo + reunião de resultados + planejamento do próximo ciclo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Acesso a <strong>dashboard em tempo real (Google Looker Studio)</strong> com todos os indicadores das campanhas.</p>
+  </section>
+
+  <!-- 7. TERMOS -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-number">7</div>
+      <h2>Termos e condições</h2>
+    </div>
+    <ul class="feature-list">
+      <li><strong>Período mínimo de contrato:</strong> 3 meses (necessário para otimização e geração de dados confiáveis no nicho odontológico)</li>
+      <li><strong>Pagamento do fee de gestão:</strong> até o dia 5 de cada mês via PIX ou transferência</li>
+      <li><strong>Pagamento de mídia:</strong> débito direto no cartão cadastrado nas plataformas Google e Meta</li>
+      <li><strong>Acessos necessários:</strong> Meta Business Manager, Google Ads, Google Meu Negócio, domínio do site, WhatsApp Business</li>
+      <li><strong>Rescisão após o período mínimo:</strong> aviso prévio de 30 dias</li>
+      <li><strong>Reajuste:</strong> após 12 meses, pelo IPCA acumulado</li>
+    </ul>
+  </section>
+
+
+</main>
+
+<footer class="footer">
+  <p><strong>Proposta Comercial — Fama Odonto Novo Mundo</strong></p>
+  <p>Gestão de Marketing Digital &nbsp;•&nbsp; 12/05/2026 &nbsp;•&nbsp; Validade: 30 dias</p>
+</footer>
+
+</body>
+</html>
